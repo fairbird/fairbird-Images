@@ -73,13 +73,15 @@
 			flex: 1 1 auto;
 			min-height: 0;
 			border-radius: 13px;
-			background: linear-gradient(145deg, rgba(250,251,255,.98), rgba(222,228,239,.96));
+			background: transparent;
+			box-shadow: none;
 		}
 		#downloads .device-stage img {
 			display: block;
 			width: 100%;
 			height: 100%;
-			padding: 8px;
+			padding: 0;
+			background: transparent;
 			object-fit: contain;
 			object-position: center;
 		}
@@ -157,8 +159,8 @@
 	<script>
 		"use strict";
 		const collections={
-			blackhole:{name:"BlackHole",accent:"#a66cff",background:"BH.jpg",brightness:"1.28",description:"Choose your receiver to browse the BlackHole image downloads.",devices:[{name:"DM520",image:"DM520.jpeg",url:"https://www.mediafire.com/folder/gkhsdcxiikosk/BlackHole-DM520"},{name:"DM7080",image:"DM7080.jpg",url:"https://www.mediafire.com/folder/5cmni3i0rch9e/BlackHole-DM7080"},{name:"DM920",image:"DM920.png",url:"https://www.mediafire.com/folder/cdmen9tqtpwxk/BlackHole-DM920"},{name:"DreamTwo",image:"DreamTwo.jpeg",url:"https://www.mediafire.com/folder/yx295tx6vgp8c/BlackHole-DreamTwo"}]},
-			opentsimage:{name:"OpenTSimage",accent:"#28c9ef",background:"Opents.jpg",brightness:"1.48",description:"Choose your receiver to browse the OpenTSimage image downloads.",devices:[{name:"DM520",image:"DM520.jpeg",url:"https://www.mediafire.com/folder/gnxuy5xl3vmjo/OpenTSimage-DM520"},{name:"DM7080",image:"DM7080.jpg",url:"https://www.mediafire.com/folder/tb1x6tmtglyw4/OpenTSimage-DM7080"},{name:"DM920",image:"DM920.png",url:"https://www.mediafire.com/folder/sbrjw60if73re/OpenTSimage-DM920"},{name:"DreamTwo",image:"DreamTwo.jpeg",url:"https://www.mediafire.com/folder/wik2i04d3e5zu/OpenTSimage-DreamTwo"}]}
+			blackhole:{name:"BlackHole",accent:"#a66cff",background:"BH.jpg",brightness:"1.28",description:"Choose your receiver to browse the BlackHole image downloads.",devices:[{name:"DM520",image:"DM520.png",url:"https://www.mediafire.com/folder/gkhsdcxiikosk/BlackHole-DM520"},{name:"DM7080",image:"DM7080.png",url:"https://www.mediafire.com/folder/5cmni3i0rch9e/BlackHole-DM7080"},{name:"DM920",image:"DM920.png",url:"https://www.mediafire.com/folder/cdmen9tqtpwxk/BlackHole-DM920"},{name:"DreamTwo",image:"DreamTwo.png",url:"https://www.mediafire.com/folder/yx295tx6vgp8c/BlackHole-DreamTwo"}]},
+			opentsimage:{name:"OpenTSimage",accent:"#28c9ef",background:"Opents.jpg",brightness:"1.48",description:"Choose your receiver to browse the OpenTSimage image downloads.",devices:[{name:"DM520",image:"DM520.png",url:"https://www.mediafire.com/folder/gnxuy5xl3vmjo/OpenTSimage-DM520"},{name:"DM7080",image:"DM7080.png",url:"https://www.mediafire.com/folder/tb1x6tmtglyw4/OpenTSimage-DM7080"},{name:"DM920",image:"DM920.png",url:"https://www.mediafire.com/folder/sbrjw60if73re/OpenTSimage-DM920"},{name:"DreamTwo",image:"DreamTwo.png",url:"https://www.mediafire.com/folder/wik2i04d3e5zu/OpenTSimage-DreamTwo"}]}
 		};
 		const home=document.getElementById("home"),hero=document.getElementById("hero"),downloads=document.getElementById("downloads"),devices=document.getElementById("devices"),backdrop=document.getElementById("page-backdrop");
 		function receiverIcon(){return '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
