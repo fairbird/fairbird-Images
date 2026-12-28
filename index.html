@@ -38,6 +38,87 @@
 		@media(max-width:700px){.shell{width:calc(100% - 28px)}.header{height:68px}.brand-mark{width:37px;height:37px}.brand-name{font-size:14px}.header-right{gap:6px;font-size:9px;letter-spacing:.09em}.header-bars{margin-left:6px}main{height:auto;min-height:calc(100svh - 110px);padding:22px 0 28px}.hero{min-height:94px;padding:0 0 17px}.hero-symbol{width:25px;height:21px;margin-bottom:5px}h1{font-size:22px}.hero p{max-width:330px;font-size:11px}.collections{grid-template-columns:1fr;gap:15px}.collection{min-height:255px}.cover{flex:none;height:auto;aspect-ratio:16/9}.card-info{flex-basis:76px;padding:10px 16px}.accent-line{height:44px}.card-title{font-size:18px}.card-action{font-size:9px}.card-index{font-size:9px}.footer{min-height:42px;height:auto;padding:12px 0;font-size:9px}.download-heading{gap:12px;margin-bottom:14px}.system-image{width:88px;height:54px}.download-heading h2{font-size:23px}.download-heading p{font-size:11px}.devices{grid-template-columns:1fr;grid-template-rows:none;gap:12px}.device{min-height:220px}.device-stage{min-height:150px;flex:1}.device-name{font-size:18px}#downloads{min-height:0}.download-note{margin-bottom:8px}}
 		@media(max-width:380px){.header-right{font-size:8px}.header-bars{display:none}.card-index{display:none}}
 		@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+	
+
+		/* Large square receiver cards */
+		#downloads .devices {
+			width: min(100%, 780px);
+			margin: 0 auto;
+			flex: 0 0 auto;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto;
+			gap: 16px;
+		}
+		#downloads .device {
+			aspect-ratio: 1 / 1;
+			min-width: 0;
+			min-height: 0;
+			padding: 14px;
+			gap: 10px;
+			border-radius: 20px;
+		}
+		#downloads .device-top { padding: 2px 3px 0; }
+		#downloads .device-name {
+			font-size: clamp(17px, 1.7vw, 23px);
+			letter-spacing: .025em;
+		}
+		#downloads .device-stage {
+			flex: 1 1 auto;
+			min-height: 0;
+			border-radius: 14px;
+			background: linear-gradient(145deg, rgba(250,251,255,.98), rgba(222,228,239,.96));
+		}
+		#downloads .device-stage img {
+			width: 100%;
+			height: 100%;
+			padding: 9px;
+			object-fit: contain;
+		}
+		#downloads .device-open { padding: 0 4px 2px; }
+
+		@media (min-width: 701px) and (min-height: 620px) {
+			body.downloads-mode {
+				height: auto;
+				min-height: 100svh;
+				overflow-x: hidden;
+				overflow-y: auto;
+			}
+			body.downloads-mode .shell {
+				height: auto;
+				min-height: 100svh;
+			}
+			body.downloads-mode main {
+				height: auto;
+				min-height: calc(100svh - 118px);
+			}
+			body.downloads-mode #downloads {
+				flex: 0 0 auto;
+				min-height: 0;
+			}
+		}
+		@media (max-width: 700px) {
+			#downloads .devices {
+				width: 100%;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				grid-template-rows: auto;
+				gap: 11px;
+			}
+			#downloads .device {
+				aspect-ratio: 1 / 1;
+				min-height: 0;
+				padding: 8px;
+				gap: 7px;
+				border-radius: 15px;
+			}
+			#downloads .device-kicker { font-size: 7px; letter-spacing: .1em; }
+			#downloads .device-name { font-size: clamp(12px, 3.5vw, 16px); }
+			#downloads .device-number { font-size: 8px; }
+			#downloads .device-stage { min-height: 0; border-radius: 10px; }
+			#downloads .device-stage img { padding: 5px; }
+			#downloads .device-open { font-size: 8px; letter-spacing: .04em; }
+			#downloads .device-open svg { width: 12px; height: 12px; }
+		}
+
 	</style>
 </head>
 <body>
@@ -65,8 +146,8 @@
 	<script>
 		"use strict";
 		const collections={
-			blackhole:{name:"BlackHole",accent:"#a66cff",background:"BH.jpg",brightness:"1.28",description:"Choose your receiver to browse the BlackHole image downloads.",devices:[{name:"DM520",image:"DM520.jpg",url:"https://www.mediafire.com/folder/gkhsdcxiikosk/BlackHole-DM520"},{name:"DM7080",image:"DM7080.jpg",url:"https://www.mediafire.com/folder/5cmni3i0rch9e/BlackHole-DM7080"},{name:"DM920",image:"DM920.jpg",url:"https://www.mediafire.com/folder/cdmen9tqtpwxk/BlackHole-DM920"},{name:"DreamTwo",image:"DreamTwo.jpg",url:"https://www.mediafire.com/folder/yx295tx6vgp8c/BlackHole-DreamTwo"}]},
-			opentsimage:{name:"OpenTSimage",accent:"#28c9ef",background:"Opents.jpg",brightness:"1.48",description:"Choose your receiver to browse the OpenTSimage image downloads.",devices:[{name:"DM520",image:"DM520.jpg",url:"https://www.mediafire.com/folder/gnxuy5xl3vmjo/OpenTSimage-DM520"},{name:"DM7080",image:"DM7080.jpg",url:"https://www.mediafire.com/folder/tb1x6tmtglyw4/OpenTSimage-DM7080"},{name:"DM920",image:"DM920.jpg",url:"https://www.mediafire.com/folder/sbrjw60if73re/OpenTSimage-DM920"},{name:"DreamTwo",image:"DreamTwo.jpg",url:"https://www.mediafire.com/folder/wik2i04d3e5zu/OpenTSimage-DreamTwo"}]}
+			blackhole:{name:"BlackHole",accent:"#a66cff",background:"BH.jpg",brightness:"1.28",description:"Choose your receiver to browse the BlackHole image downloads.",devices:[{name:"DM520",image:"DM520.jpeg",url:"https://www.mediafire.com/folder/gkhsdcxiikosk/BlackHole-DM520"},{name:"DM7080",image:"DM7080.jpg",url:"https://www.mediafire.com/folder/5cmni3i0rch9e/BlackHole-DM7080"},{name:"DM920",image:"DM920.png",url:"https://www.mediafire.com/folder/cdmen9tqtpwxk/BlackHole-DM920"},{name:"DreamTwo",image:"DreamTwo.jpeg",url:"https://www.mediafire.com/folder/yx295tx6vgp8c/BlackHole-DreamTwo"}]},
+			opentsimage:{name:"OpenTSimage",accent:"#28c9ef",background:"Opents.jpg",brightness:"1.48",description:"Choose your receiver to browse the OpenTSimage image downloads.",devices:[{name:"DM520",image:"DM520.jpeg",url:"https://www.mediafire.com/folder/gnxuy5xl3vmjo/OpenTSimage-DM520"},{name:"DM7080",image:"DM7080.jpg",url:"https://www.mediafire.com/folder/tb1x6tmtglyw4/OpenTSimage-DM7080"},{name:"DM920",image:"DM920.png",url:"https://www.mediafire.com/folder/sbrjw60if73re/OpenTSimage-DM920"},{name:"DreamTwo",image:"DreamTwo.jpeg",url:"https://www.mediafire.com/folder/wik2i04d3e5zu/OpenTSimage-DreamTwo"}]}
 		};
 		const home=document.getElementById("home"),hero=document.getElementById("hero"),downloads=document.getElementById("downloads"),devices=document.getElementById("devices"),backdrop=document.getElementById("page-backdrop");
 		function receiverIcon(){return '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
