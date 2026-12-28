@@ -1,2 +1,2 @@
 # fairbird-Images
-For Here you can download My Dreambox (BlackHole + OpenTS) image
+For Here you can download My Dreambox (BlackHole + OpenTS) images
